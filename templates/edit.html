@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Buku</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 24px 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #0056b3;
+        }
+        @media (max-width: 500px) {
+            .container {
+                padding: 16px 8px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Peminjaman</h1>
+        <form action="{{ url_for('edit_book', id_peminjaman=book.id_peminjaman) }}" method="post">
+            <label for="judul">Nama Peminjam:</label>
+            <input type="text" id="namaP" name="namaP" value="{{ book.nama_peminjam}}"equired>
+            <label for="penulis">Nama Buku:</label>
+            <input type="text" id="namaB" name="namaB" value="{{ book.nama_buku }}" required>
+            <label for="penulis">Tanggal Peminjaman:</label>
+            <input type="date" id="tanggalPm" name="tanggalPm" value="{{ book.tanggal_peminjaman }}" required>
+            <label for="penulis">Tanggal Pengembalian:</label>
+            <input type="date" id="tanggalPn" name="tanggalPn" value="{{ book.tanggal_pengembalian }}" required>
+            <button type="submit">Simpan</button>
+        </form>
+    </div>
+</body>
+</html>

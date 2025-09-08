@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 24px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #333;
+        }
+        form label {
+            display: block;
+            margin-bottom: 6px;
+            color: #555;
+        }
+        form input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        form input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        form input[type="submit"]:hover {
+            background: #0056b3;
+        }
+        @media (max-width: 500px) {
+            .container {
+                max-width: 95%;
+                padding: 16px 8px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tambah Peminjaman Buku</h1>
+        <form action="{{ url_for('add_book') }}" method="post">
+            <label for="judul">Nama Peminjam:</label>
+            <input type="text" id="namaP" name="namaP" required>
+            <br>
+            <label for="penulis">Nama Buku:</label>
+            <input type="text" id="namaB" name="namaB" required>
+            <br>
+            <br>
+            <label for="penulis">Tanggal Peminjaman:</label>
+            <input type="date" id="tanggalPm" name="tanggalPm" required>
+            <br>
+            <br>
+            <label for="penulis">Tanggal Pengembalian:</label>
+            <input type="date" id="tanggalPn" name="tanggalPn" required>
+            <br>
+            <input type="submit" value="Tambah">
+        </form>
+    </div>
+</body>
+</html>

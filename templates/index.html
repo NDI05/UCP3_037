@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        h1 {
+            margin-top: 0;
+            color: #333;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            background: #f1f3f6;
+            color: #444;
+        }
+        tr:hover {
+            background: #f9fafb;
+        }
+        button {
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+        button:hover {
+            background: #c82333;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+                width: 100%;
+            }
+            thead {
+                display: none;
+            }
+            tr {
+                margin-bottom: 16px;
+                background: #fff;
+                border-radius: 6px;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+                padding: 8px 0;
+            }
+            td {
+                border: none;
+                position: relative;
+                padding-left: 50%;
+                min-height: 32px;
+            }
+            td:before {
+                position: absolute;
+                left: 12px;
+                top: 12px;
+                width: 45%;
+                white-space: nowrap;
+                font-weight: bold;
+                color: #666;
+            }
+            td:nth-of-type(1):before { content: "ID"; }
+            td:nth-of-type(2):before { content: "Judul"; }
+            td:nth-of-type(3):before { content: "Penulis"; }
+            td:nth-of-type(4):before { content: "Aksi"; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DATA PERPUSTAKAAN</h1>
+        <a href="{{ url_for('add_book') }}">Tambah Buku</a>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama Peminjam</th>
+                    <th>Nama Buku</th>
+                    <th>Tanggal Peminjaman</th>
+                    <th>Tanggal Pengembalian</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.id_peminjaman }}</td>
+                    <td>{{ book.nama_peminjam }}</td>
+                    <td>{{ book.nama_buku }}</td>
+                    <td>{{ book.tanggal_peminjaman }}</td>
+                    <td>{{ book.tanggal_pengembalian }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_book', id_peminjaman=book.id_peminjaman) }}">Edit</a>
+                        <form action="{{ url_for('delete_book', id_peminjaman=book.id_peminjaman) }}" style="display:inline;">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
